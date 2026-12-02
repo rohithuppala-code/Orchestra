@@ -1,31 +1,28 @@
 # ORCHESTRA: Research Framework for Emergent Organizational Evolution
 
 [![Tests](https://img.shields.io/badge/pytest-30%20passed-brightgreen)](#-running-validation-tests)
-[![Branch](https://img.shields.io/badge/Branch-urop__exec%20(300%20Runs%20Complete)-blue)](#-current-project-status)
-[![Empirical Evidence](https://img.shields.io/badge/Empirical%20Runs-300%20Complete%20(N=2%2C%205)-brightgreen)](#-current-project-status)
+[![Empirical Evidence](https://img.shields.io/badge/Empirical%20Runs-300%20Complete%20(N=2%2C%205)-brightgreen)](#-experimental-benchmark-summary)
 [![Benchmark](https://img.shields.io/badge/Benchmark-SILO--BENCH-orange)](https://github.com/jwyjohn/acl26-silo-bench)
-[![Target](https://img.shields.io/badge/Target-Q1%20Journal%20Publication-purple)](#)
+[![Model](https://img.shields.io/badge/Model-Qwen%203.8%2027B-blue)](#-experimental-benchmark-summary)
 
-ORCHESTRA is a scalable, research-grade framework designed to study emergent organizational evolution, behavioral specialization, communication topology dynamics, resilience under perturbations, and human-in-the-loop oversight in autonomous AI-agent societies.
+ORCHESTRA is a scalable research framework designed to study emergent organizational evolution, behavioral specialization, communication topology dynamics, resilience under perturbations, and human-in-the-loop oversight in autonomous AI-agent societies.
 
 The experimental execution engine and role-free coordination tasks are grounded in **SILO-BENCH** (`silo-bench/`), while the longitudinal network instrumentation, dynamic perturbation hooks, HITL supervision, comparative statistical analytics, and literature baseline topologies are implemented in `orchestra/` and `baselines/`.
 
 ---
 
-## 📊 Current Project Status (`urop_exec` Execution Branch)
+## 📊 Experimental Benchmark Summary
 
-- **Architecture Status:** 100% Complete & Verified ✅
+- **Architecture Status:** Complete & Verified ✅
 - **Automated Tests:** **30 passed, 0 failed** (`pytest tests -v`)
-- **Streamlined Experimental Protocol:** **300 completed empirical runs** across agent scales $N \in \{2, 5\}$ (with $N=10$ specified as future scaling expansion) across **15 stratified tasks** (5 easy/medium/hard tasks per complexity level):
+- **Experimental Protocol:** **300 completed empirical runs** using `Qwen 3.8 27B` across agent scales $N \in \{2, 5\}$ and **15 stratified tasks** (5 easy/medium/hard tasks per complexity level):
   - **Level I (5):** `I-01` (Global Max), `I-04` (Any Match), `I-07` (Average Value), `I-09` (Top-K Select), `I-10` (Standard Deviation)
   - **Level II (5):** `II-11` (Prefix Sum), `II-14` (1D Life Game), `II-15` (Pattern Search), `II-17` (Diff Array), `II-20` (Pipeline Hash)
   - **Level III (5):** `III-21` (Distributed Sort), `III-23` (Graph Components), `III-25` (K-Means Iteration), `III-28` (PageRank Step), `III-30` (Matrix Multiply)
 - **Run Matrix Breakdown (300 Completed Empirical Runs):**
-  1. **ORCHESTRA + Broadcast Suite (`run_master_benchmark.ps1` — 120 completed runs):** 15 stratified tasks × 2 protocols (`msg`, `broadcast`) × 2 perturbation conditions (`none`, `agent_dropout`) × 2 scales ($N=2, 5$) with real-time HITL boundary supervision. *(Note: `sfs` is omitted as unused in baseline comparison.)*
-  2. **Non-Redundant Multi-Agent Baselines Suite (`run_baselines_benchmark.ps1` — 180 completed runs):** 15 stratified tasks × 3 distinct baseline topologies (`independent`, `central_coordinator`, `hierarchical_coordinator`) × 2 perturbation conditions × 2 scales ($N=2, 5$). *(`broadcast` is automatically sourced from ORCHESTRA's `broadcast` runs without duplication, and `fixed_roles` is excluded as structurally redundant with `central_coordinator`'s Star graph.)*
-- **Paper Artifact Pipeline:** Fully automated synthesis combining all **300 executed runs** across **5 distinct paradigms** into publication-ready Markdown/CSV tables (Tables 1–4) and 300 DPI figures (Figures 1–3) in `paper_results/baselines/`. See [`claude-review.md`](file:///c:/Users/sairo/OneDrive/Documents/UROP/claude-review.md) and [`TABLES-sample.md`](file:///c:/Users/sairo/OneDrive/Documents/UROP/TABLES-sample.md).
-
-*(Note: The original full 1,440-run / 30-task matrix remains preserved untouched on the `main` branch.)*
+  1. **ORCHESTRA + Broadcast Suite (`run_master_benchmark.ps1` — 120 completed runs):** 15 stratified tasks × 2 protocols (`msg`, `broadcast`) × 2 perturbation conditions (`none`, `agent_dropout`) × 2 scales ($N=2, 5$) with real-time HITL boundary supervision.
+  2. **Multi-Agent Baselines Suite (`run_baselines_benchmark.ps1` — 180 completed runs):** 15 stratified tasks × 3 distinct baseline topologies (`independent`, `central_coordinator`, `hierarchical_coordinator`) × 2 perturbation conditions × 2 scales ($N=2, 5$). *(`broadcast` is automatically sourced from ORCHESTRA's `broadcast` runs without duplication.)*
+- **Paper Artifact Pipeline:** Automated synthesis combining all **300 executed runs** across **5 topologies** into publication-ready Markdown/CSV tables (Tables 1–4) and 300 DPI figures in `paper_results/baselines/`.
 
 ---
 
@@ -118,11 +115,12 @@ Outputs segregated by scale:
 
 ---
 
-## 📁 Project Coordination Documents
+## 📁 Repository Structure
 
-- `claude-review.md`: Full academic conference reviewer evaluation, empirical validation, Pareto analysis, and topological emergence metrics.
-- `TABLES-sample.md`: Complete blueprint of Tables 1–4, Figures 1–3, and empirical schema.
-- `PROGRESS.md`: Ongoing status log of verified implementation status, test outcomes, and branch milestones.
-- `papers.txt`: Literature grounding & taxonomy of related multi-agent systems and baselines.
-- `to_sir.txt`: Professor-facing project & experimental matrix briefing.
-- `context.txt` & `master_prompt.txt`: Enduring research design and milestone directives.
+- `orchestra/`: Core ORCHESTRA runtime, graph metric instrumentation (`G`, `J`, `R`, betweenness), fail-stop perturbation hooks, HITL supervision, and longitudinal analytics.
+- `baselines/`: Topology-faithful implementations of baseline multi-agent architectures (`independent`, `central_coordinator`, `hierarchical_coordinator`) and comparative synthesis scripts.
+- `silo-bench/`: Disjoint-silo distributed algorithmic benchmark suite and verification predicates.
+- `tests/`: Automated unit and integration test suite (`pytest tests -v`).
+- `paper_results/`: Synthesized empirical tables (CSV/Markdown) and figures derived from the 300 benchmark runs.
+- `final_workspace_n2/` & `final_workspace_n5/`: Raw execution logs and traces for ORCHESTRA and Broadcast runs ($N=2$ and $N=5$).
+- `workspace_baselines_n2/` & `workspace_baselines_n5/`: Raw execution logs and traces for baseline topologies ($N=2$ and $N=5$).
