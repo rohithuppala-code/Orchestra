@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORCHESTRA — Emergent Organizational Evolution Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="brand" onclick="navigateTo('landing')">
+      <div class="brand-badge">O</div>
+      <div>
+        <span class="brand-title">ORCHESTRA</span>
+        <span class="brand-sub">SILO-BENCH · Qwen 3.8 27B</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-view="landing" onclick="navigateTo('landing')">Overview</button>
+      <button class="nav-btn" data-view="simulator" onclick="navigateTo('simulator')">Topology Simulator</button>
+      <button class="nav-btn" data-view="compare" onclick="navigateTo('compare')">5-Topology Comparison</button>
+      <button class="nav-btn" data-view="metrics" onclick="navigateTo('metrics')">Stored Metrics &amp; Emergence</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Light/Dark Projector Mode">
+        Light Mode
+      </button>
+      <button class="cta-small" onclick="navigateTo('simulator')">Launch Demo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- VIEW 1: LANDING PAGE -->
+    <!-- =================================================================== -->
+    <section id="view-landing" class="view active">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <div class="hero-kicker">UROP Showcase &middot; SILO-BENCH &middot; Qwen 3.8 27B</div>
+          <h1 class="hero-title">
+            ORCHESTRA: Emergent Organizational Evolution in Autonomous AI Agent Societies
+          </h1>
+          <p class="hero-lead">
+            Role-free agents initialized over disjoint data shards (<code>x_i &cap; x_j = &empty;</code>) self-organize into dynamic hubs on hard tasks, reduce token overhead, and route around crashed peers.
+          </p>
+
+          <div class="hero-launch-bar">
+            <div class="hero-scale-switch" role="group" aria-label="Agent count">
+              <button class="hero-scale-btn" data-hscale="2" onclick="setHeroScale(2)">2 Agents</button>
+              <button class="hero-scale-btn active" data-hscale="5" onclick="setHeroScale(5)">5 Agents</button>
+            </div>
+            <button class="btn-primary" onclick="launchDemoFromHero('simulator')">
+              Start Simulator &rarr;
+            </button>
+            <button class="btn-ghost" onclick="launchDemoFromHero('compare')">
+              Compare 5 Topologies
+            </button>
+            <button class="btn-ghost" onclick="navigateTo('metrics')">
+              Metrics
+            </button>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact-item">
+              <span class="fact-num">22.0%</span>
+              <span class="fact-label">Rank #1 on Level III</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-num">46.8%</span>
+              <span class="fact-label">Token savings vs. Star</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-num">6.7% vs 0%</span>
+              <span class="fact-label">Survival vs. Tree crash</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-num">300</span>
+              <span class="fact-label">SILO-BENCH runs (27B)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-head">
+            <span class="hero-live-dot"></span>
+            <span id="heroPreviewLabel">ORCHESTRA &middot; N = 5 Emergent Topology</span>
+            <span class="hero-visual-metric" id="heroPreviewGini">G = 0.401</span>
+          </div>
+          <svg id="heroPreviewSvg" viewBox="0 0 460 340" aria-label="Live ORCHESTRA emergent topology preview"></svg>
+          <div class="hero-visual-foot">
+            <span>Disjoint Silos <code>x_1..x_N</code></span>
+            <span>&rarr;</span>
+            <span>Dynamic P2P Routing</span>
+            <span>&rarr;</span>
+            <span>Consensus <code>&Phi;</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: INTERACTIVE TOPOLOGY SIMULATOR -->
+    <!-- =================================================================== -->
+    <section id="view-simulator" class="view">
+      <!-- Control Toolbar -->
+      <div class="control-deck">
+        <div class="control-group">
+          <label>1. Agent Scale</label>
+          <div class="segmented" id="scaleToggle">
+            <button class="seg-btn" data-scale="2" onclick="setScale(2)">N = 2 Agents</button>
+            <button class="seg-btn active" data-scale="5" onclick="setScale(5)">N = 5 Agents</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>2. SILO-BENCH Task (Disjoint Silos)</label>
+          <select id="taskSelect" onchange="setTask(this.value)">
+            <option value="L1">Level I · Task I-09: Distributed Top-K Selection</option>
+            <option value="L2">Level II · Task II-14: Spatial Resource Scheduling</option>
+            <option value="L3" selected>Level III · Task III-25: Parallel Bitonic Merge Sort</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>3. Perturbation Condition</label>
+          <div class="segmented" id="crashToggle">
+            <button class="seg-btn active" data-crash="nominal" onclick="setCondition('nominal')">Healthy (Nominal)</button>
+            <button class="seg-btn crash-btn" data-crash="dropout" onclick="setCondition('dropout')">Node Crash (Round 7)</button>
+          </div>
+        </div>
+
+        <div class="control-group control-arch">
+          <label>4. Coordination Architecture (4 Baselines + ORCHESTRA)</label>
+          <div class="arch-pills" id="archPills">
+            <button class="arch-pill" data-arch="independent" onclick="setArch('independent')">(a) Independent</button>
+            <button class="arch-pill" data-arch="broadcast" onclick="setArch('broadcast')">(b) Broadcast (ChatDev)</button>
+            <button class="arch-pill" data-arch="autogen" onclick="setArch('autogen')">(c) Central Star (AutoGen)</button>
+            <button class="arch-pill" data-arch="macnet" onclick="setArch('macnet')">(d) Hierarchical Tree (MacNet)</button>
+            <button class="arch-pill active" data-arch="orchestra" onclick="setArch('orchestra')">(e) ORCHESTRA (Ours)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace -->
+      <div class="sim-workspace">
+        <!-- Left/Center: Animated Graph Stage -->
+        <div class="stage-panel">
+          <div class="stage-header">
+            <div>
+              <span class="stage-badge" id="stageArchBadge">ORCHESTRA (Role-Free Emergent P2P)</span>
+              <h3 id="stageTitle">Dynamic Adaptive Mesh — N = 5 Collective</h3>
+            </div>
+            <div class="playback-controls">
+              <button class="play-btn" id="playPauseBtn" onclick="togglePlay()">&#9654; Run Animation</button>
+              <button class="step-btn" onclick="stepRound()">Step +1 Round</button>
+              <button class="reset-btn" onclick="resetSimulation()">&#8634; Reset</button>
+              <button class="save-btn" onclick="saveCurrentRunToStore()">+ Store Metrics</button>
+            </div>
+          </div>
+
+          <!-- Active Inference Pipeline Ribbon -->
+          <div class="inference-ribbon">
+            <span class="pulse-dot" id="inferenceDot"></span>
+            <span id="inferenceStageText">Ready: Silo shards partitioned (x_i &cap; x_j = &empty;). Press Run Animation to observe Qwen 3.8 27B coordination.</span>
+            <span class="round-chip" id="roundCounter">Round 0 / 15</span>
+          </div>
+
+          <!-- SVG Graph Canvas -->
+          <div class="svg-wrapper">
+            <svg id="topologySvg" viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"></svg>
+            <!-- Legend Overlay -->
+            <div class="canvas-legend">
+              <span><i class="dot dot-hub"></i>Coordinator / Root Hub</span>
+              <span><i class="dot dot-worker"></i>Active Agent Node</span>
+              <span><i class="dot dot-crash"></i>Crashed Node (a1)</span>
+              <span><i class="line line-active"></i>Directed Payload <code>m_{i&rarr;j}</code></span>
+              <span><i class="line line-heal"></i>Adaptive Bypass Link</span>
+            </div>
+          </div>
+
+          <!-- Private Silo Strip -->
+          <div class="silo-strip">
+            <div class="silo-strip-title">Private SILO-BENCH Input Shards (<code>x_i &cap; x_j = &empty;</code>)</div>
+            <div class="silo-cards" id="siloCardsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Live Telemetry + Agent Thought/Action Trace -->
+        <aside class="inspector-panel">
+          <div class="telemetry-box">
+            <div class="box-header">
+              <h4>Live Architecture Telemetry</h4>
+              <span class="model-chip">Qwen 3.8 27B</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Task Success Rate</span>
+                <strong class="kpi-value" id="kpiSuccess">26.7%</strong>
+                <small id="kpiSuccessSub">Level III: 22.0% (Rank #1)</small>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Mean Token Cost</span>
+                <strong class="kpi-value" id="kpiTokens">0 / 17,802</strong>
+                <small id="kpiTokensSub">2.90&times; bounded scaling</small>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Gini Specialization (G)</span>
+                <strong class="kpi-value" id="kpiGini">0.334</strong>
+                <small id="kpiGiniSub">Role hierarchy emergence</small>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Structural Drift (J)</span>
+                <strong class="kpi-value" id="kpiJaccard">0.248</strong>
+                <small id="kpiJaccardSub">Edge reconfiguration</small>
+              </div>
+            </div>
+
+            <!-- Live Gini Progress Bar -->
+            <div class="progress-metric">
+              <div class="pm-head">
+                <span>Emergence Regime (Gini G)</span>
+                <span id="regimeBadge" class="regime-badge">Symmetric</span>
+              </div>
+              <div class="pm-track">
+                <div class="pm-fill" id="giniBarFill" style="width: 33%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Qwen 3.8 27B Cognitive Log Feed -->
+          <div class="trace-box">
+            <div class="box-header">
+              <h4>Agent Execution Stream (<code>&lt;thought&gt;</code> &amp; <code>&lt;action&gt;</code>)</h4>
+              <span class="status-pill" id="verdictBadge">Pending</span>
+            </div>
+            <div class="trace-feed" id="traceFeed"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ALL 5 TOPOLOGIES SIDE-BY-SIDE -->
+    <!-- =================================================================== -->
+    <section id="view-compare" class="view">
+      <div class="compare-toolbar">
+        <div>
+          <h2>Side-by-Side Live Architecture Comparison (Figure 4 Live Mode)</h2>
+          <p>Watch all 4 baselines and ORCHESTRA execute simultaneously under identical <strong>Qwen 3.8 27B</strong> and <strong>SILO-BENCH</strong> conditions.</p>
+        </div>
+        <div class="compare-controls">
+          <div class="segmented">
+            <button class="seg-btn" id="cmpScale2" onclick="setCompareScale(2)">N = 2</button>
+            <button class="seg-btn active" id="cmpScale5" onclick="setCompareScale(5)">N = 5</button>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn active" id="cmpNominal" onclick="setCompareCrash('nominal')">Nominal</button>
+            <button class="seg-btn crash-btn" id="cmpDropout" onclick="setCompareCrash('dropout')">Node Crash (a1)</button>
+          </div>
+          <button class="play-btn" id="cmpPlayBtn" onclick="toggleComparePlay()">&#9654; Animate All 5</button>
+        </div>
+      </div>
+
+      <div class="compare-grid" id="compareGrid"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: STORED METRICS & EMERGENCE CURVE -->
+    <!-- =================================================================== -->
+    <section id="view-metrics" class="view">
+      <div class="metrics-header">
+        <div>
+          <h2>Stored Benchmark Metrics &amp; The Emergence Curve</h2>
+          <p>Empirical ground truth from 300 SILO-BENCH trials (<code>N=2</code> &amp; <code>N=5</code>, Qwen 3.8 27B) plus your saved simulation snapshots.</p>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="tblScaleAll" onclick="renderMetricsTable('all')">Master (N=2 &amp; N=5)</button>
+          <button class="seg-btn" id="tblScale2" onclick="renderMetricsTable(2)">N = 2 Only</button>
+          <button class="seg-btn" id="tblScale5" onclick="renderMetricsTable(5)">N = 5 Only</button>
+        </div>
+      </div>
+
+      <!-- Visual Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Accuracy vs. Token Trade-Off (Current Scale)</h3>
+          <div id="accuracyBarsChart" class="bar-chart-area"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>ORCHESTRA Emergence Curve Across Difficulty &amp; Stress</h3>
+          <svg id="emergenceCurveSvg" viewBox="0 0 560 270" class="emergence-svg"></svg>
+        </div>
+      </div>
+
+      <!-- Benchmark Reference Table -->
+      <div class="table-card">
+        <div class="box-header">
+          <h3 id="metricsTableTitle">Master Head-to-Head Comparison (300 Controlled Runs)</h3>
+          <span class="model-chip">Exact Paper Values</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="benchmarkTable"></table>
+        </div>
+      </div>
+
+      <!-- Interactive Saved Simulation Runs Ledger -->
+      <div class="table-card">
+        <div class="box-header">
+          <h3>Saved Interactive Demo Runs Ledger</h3>
+          <button class="reset-btn" onclick="clearSavedRuns()">Clear Custom Runs</button>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="savedRunsTable"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
