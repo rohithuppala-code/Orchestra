@@ -26,15 +26,17 @@ The experimental execution engine and role-free coordination tasks are grounded 
 
 ---
 
-## 🏛️ Grounded Literature Baselines & ORCHESTRA (5 Distinct Paradigms)
+## 🏛️ Topology-Faithful Baseline Controls & ORCHESTRA (5 Paradigms)
 
-| Method | Literature Citation | Paradigm / Topology | Enforcement / Source |
+All baseline controls implement **topology-faithful adaptations** using identical agent harnesses and the same `Qwen 3.8 27B` inference backend so empirical differences reflect communication topology rather than framework-specific prompting.
+
+| Topology Control | Literature Reference | Communication Structure | Enforcement / Source |
 |---|---|---|---|
-| **1. Independent Agents** | Wang et al. (*ICLR 2023*) | No Communication / Ensemble | Zero peer messaging; prompt conditioning + total message drop |
-| **2. Flat Broadcast Debate** | Qian et al. (*ChatDev, ACL 2024*); Du et al. (*ICML 2023*) | Full Mesh / All-to-All Broadcast | Executed via `protocol="broadcast"` in master suite (zero duplicate runs) |
-| **3. Central Coordinator** | Wu et al. (*AutoGen, ICLR 2024*) | Star Hub-and-Spoke | Agent 0 designated as Hub; worker-to-worker messages blocked |
-| **4. Hierarchical Coordinator** | Wang et al. (*MacNet, ICLR 2024 / Neural Networks 2025*) | Multi-Tier Tree / Chain of Command | Strict organizational tree hierarchy; cross-tier messages blocked |
-| **ORCHESTRA (Ours)** | *This Work* | Emergent Dynamic Self-Organization | Zero predefined roles; unconstrained P2P messaging (`msg`) + HITL oversight |
+| **1. Independent Ensembles (Self-Consistency)** | Wang et al. (*ICLR 2023*) | Isolated Nodes ($E = \emptyset$) | Zero peer messaging; prompt conditioning + total message drop |
+| **2. Flat Broadcast (ChatDev / Debate topology)** | Qian et al. (*ACL 2024*); Du et al. (*ICML 2024*) | Complete Mesh / All-to-All Broadcast | Executed via `protocol="broadcast"` in master suite (zero duplicate runs) |
+| **3. Central Star (AutoGen topology)** | Wu et al. (*COLM 2024*) | Star Hub-and-Spoke | Agent 0 designated as Hub; worker-to-worker messages blocked |
+| **4. Hierarchical Tree (MacNet topology)** | Qian et al. (*ICLR 2025*) | Multi-Tier Static Tree | Strict organizational tree hierarchy; cross-tier messages blocked |
+| **5. ORCHESTRA (Ours)** | *This Work* | Role-Free Emergent P2P | Zero predefined roles; unconstrained P2P messaging (`msg`) + HITL oversight |
 
 ---
 
